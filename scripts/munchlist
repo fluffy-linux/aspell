@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 #
 # Copyright 1987, 1988, 1989, 1992, 1993, 1999, 2001, Geoff Kuenning,
 # Claremont, CA.
