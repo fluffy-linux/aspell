@@ -610,6 +610,9 @@ namespace acommon {
   PosibErr<const MDInfoListAll *>
   MDInfoListofLists::get_lists(Config * c)
   {
+    // The settings say where dictionaries are, also for a program that
+    // only lists them, with a new Config.
+    RET_ON_ERR(c->read_in_settings());
     LOCK(&lock);
     Config * config = (Config *)c; // FIXME: WHY?
     int & pos = config->md_info_list_index;
