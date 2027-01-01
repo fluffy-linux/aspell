@@ -4,7 +4,9 @@
  * LGPL license along with this library if you did not you can find it
  * at http://www.gnu.org/.                                              */
 
+#include "config.hpp"
 #include "info.hpp"
+#include "stack_ptr.hpp"
 
 namespace acommon {
 
@@ -38,9 +40,21 @@ extern "C" ModuleInfoEnumeration * aspell_module_info_list_elements(const Module
   return ths->elements();
 }
 
+// The dictionaries where the settings (aspell.conf, ASPELL_CONF) say that
+// they are, as a speller made from config finds them.
+static PosibErr<const DictInfoList *> list_by_settings(Config * config)
+{
+  StackPtr<Config> settings(new_config());
+  RET_ON_ERR(settings->read_in_settings(config));
+  return get_dict_info_list(settings);
+}
+
 extern "C" DictInfoList * get_aspell_dict_info_list(Config * config)
 {
-  PosibErr<const DictInfoList *> res = get_dict_info_list(config);
+  PosibErr<const DictInfoList *> res = list_by_settings(config);
+  // A mistake in the settings is the speller's to report: a program that
+  // lists dictionaries doesn't expect one.
+  if (res.get_err()) res = get_dict_info_list(config);
   if (res.get_err()) return 0;
   return const_cast<DictInfoList *>(res.data);
 }
