@@ -25,6 +25,7 @@
 #include "asc_ctype.hpp"
 #include "config.hpp"
 #include "errors.hpp"
+#include "file_data_util.hpp"
 #include "fstream.hpp"
 #include "getdata.hpp"
 #include "info.hpp"
@@ -495,6 +496,7 @@ namespace acommon {
     lst.clear();
     lst.add(config->retrieve("data-dir"));
     lst.add(config->retrieve("dict-dir"));
+    get_word_list_dirs(config, lst);
   }
 
   DictExt::DictExt(ModuleInfo * m, const char * e)

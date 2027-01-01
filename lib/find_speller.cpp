@@ -290,6 +290,19 @@ namespace acommon {
     if (config->have("master")) {
       dict_name = config->retrieve("master");
 
+      // the name of a dictionary of any directory, not only of dict-dir
+      RET_ON_ERR_SET(get_dict_info_list(config), const DictInfoList *, dlist);
+      StackPtr<DictInfoEnumeration> dels(dlist->elements());
+      const DictInfo * entry;
+      while ( (entry = dels->next()) != 0) {
+        if (dict_name != entry->name) continue;
+        String main_wl, flags;
+        RET_ON_ERR(get_dict_file_name(entry, main_wl, flags));
+        config->replace("master", main_wl.c_str());
+        config->replace("master-flags", flags.c_str());
+        break;
+      }
+
     } else {
 
       ////////////////////////////////////////////////////////////////////

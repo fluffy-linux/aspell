@@ -1369,6 +1369,11 @@ namespace acommon {
 #  define REPL     ".aspell.<lang>.prepl"
 #endif
 
+  // The build can give a list with `*' in its directories.
+#ifndef WORD_LIST_PATH
+#  define WORD_LIST_PATH DATA_DIR
+#endif
+
   static const KeyInfo config_keys[] = {
     // the description should be under 50 chars
     {"actual-dict-dir", KeyInfoString, "<dict-dir^master>", 0}
@@ -1481,7 +1486,7 @@ namespace acommon {
        N_("use personal, replacement & session dictionaries")}
     , {"variety", KeyInfoList, "",
        N_("extra information for the word list")}
-    , {"word-list-path", KeyInfoList, DATA_DIR,
+    , {"word-list-path", KeyInfoList, WORD_LIST_PATH,
        N_("search path for word list information files"), KEYINFO_HIDDEN}
     , {"warn", KeyInfoBool, "true",
        N_("enable warnings")}
